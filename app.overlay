@@ -1,0 +1,34 @@
+/ {
+	aliases {
+		led0 = &blue_led;
+	};
+
+	leds {
+		compatible = "gpio-leds";
+		blue_led: led_0 {
+			gpios = <&gpioc 13 GPIO_ACTIVE_LOW>;
+		};
+	};
+
+	chosen {
+		zephyr,console = &cdc_acm_uart0;
+		zephyr,shell-uart = &cdc_acm_uart0;
+	};
+};
+
+&usbotg_fs {
+	status = "okay";
+
+	my_usb_device: my_usb_device {
+		compatible = "zephyr,usb-device";
+		status = "okay";
+		vendor-id = <0x239a>;
+		product-id = <0x8001>;
+		manufacturer = "Custom";
+		product = "Zephyr USB Next";
+
+		cdc_acm_uart0: cdc_acm_uart0 {
+			compatible = "zephyr,cdc-acm-uart";
+		};
+	};
+};
